@@ -5,7 +5,10 @@ const META_STORE = "song-meta";
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" }
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store, max-age=0"
+    }
   });
 }
 

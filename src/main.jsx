@@ -23,7 +23,7 @@ function extractVideoId(input) {
 }
 
 async function listSongs() {
-  const res = await fetch(`${API}?route=list`);
+  const res = await fetch(`${API}?route=list`, { cache: "no-store" });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Could not load songs.");
   return data.songs || [];
