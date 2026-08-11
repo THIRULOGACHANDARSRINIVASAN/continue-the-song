@@ -348,11 +348,10 @@ function App() {
           <p className="muted">All songs currently added to the game.</p>
           {!songs.length && <p className="muted">No songs yet — add one on the left.</p>}
           <div className="song-list">
-            {songs.map((s) => (
+            {songs.map((s, i) => (
               <div className={`song-row${dupId === s.id ? " highlight" : ""}`} id={`song-${s.id}`} key={s.id}>
                 <div className="song-info">
-                  <b>{s.title}</b>
-                  <small>{s.videoId}</small>
+                  <b>Track {i + 1}</b>
                   <small>{fmt(s.start)} → {fmt(s.stop)}</small>
                   <small className="added-note">Added {new Date(s.createdAt).toLocaleString()}</small>
                   {dupId === s.id && <small className="dup-note">⚠️ Duplicate — already added.</small>}
@@ -404,7 +403,7 @@ function App() {
       <main className="game-card">
         <div className="round-label">🎵 YOUR TURN</div>
         <h1>{phase === "ready" ? "Ready?" : phase === "playing" ? "Listen carefully..." : phase === "stopped" ? "⏸️ STOP!" : "🎉 ANSWER"}</h1>
-        <p className="song-name">{phase === "ready" ? "A random song is waiting" : current?.title}</p>
+        <p className="song-name">{phase === "ready" ? "A random song is waiting" : current ? `Track ${songs.findIndex((s) => s.id === current.id) + 1}` : ""}</p>
 
         {phase === "ready" && <button className="big primary" onClick={playClip}>▶️ PLAY</button>}
         {phase === "playing" && <div className="playing"><span>🔊</span><div className="bars"><i/><i/><i/><i/><i/></div></div>}
