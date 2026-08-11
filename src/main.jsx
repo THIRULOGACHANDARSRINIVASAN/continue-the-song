@@ -185,7 +185,7 @@ function App() {
       const start = Number(fd.get("start") || 0);
       const stop = Number(fd.get("stop") || 10);
       if (stop <= start) throw new Error("Stop time must be greater than start time.");
-      await addSongRequest({
+      const song = await addSongRequest({
         title: String(fd.get("title") || ""),
         videoId,
         start,
@@ -194,7 +194,7 @@ function App() {
       });
       form.reset();
       setDupId(null);
-      setSongs(await listSongs());
+      setSongs((prev) => [song, ...prev]);
     } catch (err) {
       setError(err.message || "Could not add the song.");
       const dup = err.data && err.data.duplicate;
@@ -213,7 +213,7 @@ function App() {
     setError("");
     try {
       await deleteSongRequest(id);
-      setSongs(await listSongs());
+      setSongs((prev) => prev.filter((s) => s.id !== id));
     } catch (err) {
       setError(err.message || "Could not delete the song.");
     }
@@ -298,7 +298,7 @@ function App() {
       const start = Number(draft.start) || 0;
       const stop = Number(draft.stop) || 10;
       if (stop <= start) throw new Error("Stop time must be greater than start time.");
-      await updateSongRequest(editing.id, {
+      const song = await updateSongRequest(editing.id, {
         title: draft.title,
         videoId,
         start,
@@ -307,7 +307,7 @@ function App() {
       });
       stopVideo();
       setEditing(null);
-      setSongs(await listSongs());
+      setSongs((prev) => prev.map((s) => (s.id === song.id ? song : s)));
     } catch (err) {
       setError(err.message || "Could not update the song.");
     } finally {
