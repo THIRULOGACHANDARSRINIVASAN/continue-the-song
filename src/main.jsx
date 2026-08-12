@@ -118,8 +118,10 @@ function App() {
   }, []);
 
   const stopVideo = () => {
+    clearTimeout(timerRef.current);
     try { playerRef.current?.pauseVideo(); } catch {}
     try { playerRef.current?.stopVideo(); } catch {}
+    try { playerRef.current?.clearVideo?.(); } catch {}
   };
 
   const playSong = (song) => {
@@ -168,8 +170,19 @@ function App() {
   };
 
   const reveal = () => {
+    const p = playerRef.current;
     setAnswerShown(true);
     setPhase("answer");
+    if (p && ytReady) {
+      clearTimeout(timerRef.current);
+      try {
+        p.loadVideoById({
+          videoId: current.videoId,
+          startSeconds: current.stop
+        });
+        p.playVideo();
+      } catch {}
+    }
   };
 
   const addSong = async (e) => {
@@ -395,7 +408,7 @@ function App() {
   const gameScreen = (
     <div className="app game">
       <header className="game-head">
-        <button className="ghost" onClick={() => { stopVideo(); setScreen("home"); }}>← Library</button>
+        <button className="ghost" onClick={() => { stopVideo(); setCurrent(null); setAnswerShown(false); setPhase("ready"); setScreen("home"); }}>← Library</button>
         <div className="round-label">🎵 ROUND {round}</div>
         <div className="scores"><span>🎵 {songs.length} songs</span></div>
       </header>
